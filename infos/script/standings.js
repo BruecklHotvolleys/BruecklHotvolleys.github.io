@@ -9,9 +9,9 @@ var map = {
   'sta-u12': [40251, kidsStandings, 'Tabelle U12'],
   //'sta-u12f': [?, kidsStandingsF, 'Endstand U12'],
   'sta-u13': [40250, kidsStandings, 'Tabelle U13'],
-  'sta-u14': [40249, kidsStandings, 'Tabelle U14']
-  //'sta-u16': [40247, kidsStandings, 'Tabelle U16'],
-  //'sta-u18': [40245, kidsStandings, 'Tabelle U18']
+  'sta-u14': [40249, kidsStandings, 'Tabelle U14'],
+  'sta-u16': [40247, kidsStandings, 'Tabelle U16'],
+  'sta-u18': [40245, kidsStandings, 'Tabelle U18']
 };
 
 /**
