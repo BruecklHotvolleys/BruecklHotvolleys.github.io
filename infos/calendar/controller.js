@@ -15,6 +15,7 @@ var calendar = {
   '_year': 0,
   '_month': 0,
   '_today': -999,
+  '_currentElemInfo': null,
 
   // #endregion -- The fields. ------------------------------------------------
 
@@ -81,19 +82,27 @@ var calendar = {
         elemMain = this._document.querySelector('#content_container > .main'),
         elems = this._document.querySelectorAll('#content_container > .main > .week > .day.enabled > div > .entry.enabled'),
         elemsInfo = this._document.querySelectorAll('#content_container > .entryInfo'),
+        elemsInfoBg = this._document.querySelector('#entryinfo_bg'),
+
         handler = function(ev) {
           var elem = ev.currentTarget,
-              id = elem.getAttribute('data-xid'),
-              info = this._document.getElementById(id);
+              id = elem.getAttribute('data-xid');
+              //info = this._document.getElementById(id);
 
+          this._currentElemInfo = this._document.getElementById(id);
           elemMain.style.display = 'none';
-          info.style.display = 'block';
+          //info.style.display = 'block';
+          elemsInfoBg.style.display = 'block';
+          this._currentElemInfo.style.display = 'block';
         },
+
         handlerHide = function(ev) {
-          var elem = ev.currentTarget,
+          var //elem = ev.currentTarget,
+              elem = this._currentElemInfo,
               id = elem.id,
               elemDayEntry = elemMain.querySelector(`.week > .day > .entry[data-xid=${id}]`);
 
+          elemsInfoBg.style.display = 'none';
           elem.style.display = 'none';
           elemMain.style.display = 'block';
           if (elemDayEntry !== null) {
@@ -106,12 +115,14 @@ var calendar = {
 
     if (elems && elemsInfo) {
       handler = handler.bind(this);
+      handlerHide = handlerHide.bind(this);
       for (i = 0; i < elems.length; ++i) {
         elems[i].addEventListener('click', handler);
       }
       for (i = 0; i < elemsInfo.length; ++i) {
         elemsInfo[i].addEventListener('click', handlerHide);
       }
+      elemsInfoBg.addEventListener('click', handlerHide);
     }
   },
 

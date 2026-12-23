@@ -44,9 +44,11 @@
 >nw>Nachwuchs
  >u18>U18 - Jugend weiblich
   D:dat-u18:Termine
+  S:sta-u18:Tabelle
  <<
  >u16>U16 - Schülerinnen
   D:dat-u16:Termine
+  S:sta-u16:Tabelle
  <<
  >u14>U14 - Mini
   D:dat-u14:Termine
